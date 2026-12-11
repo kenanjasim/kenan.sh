@@ -2,33 +2,21 @@
 
 {{ .Content }}
 
-{{/* Intro summary section — avatar beside the text */}}
+{{/* Intro: green heart + greeting, a one-line tagline, the intro text, clock and links.
+     No photo or profile card on purpose; the blog is meant to feel informal. */}}
 
 {{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
 <div class="intro-wrap">
-
-    {{ with resources.Get .Site.Params.profileImage }}
-    {{ $avatar := .Fill "300x300 Smart" }}
-    {{ $altSrc := "" }}
-    {{ with site.Params.profileImageAlt }}{{ with resources.Get . }}{{ $altSrc = (.Fill "300x300 Smart").RelPermalink }}{{ end }}{{ end }}
-    <div class="profile-card">
-        <img class="avatar" src="{{ $avatar.RelPermalink }}"{{ with $altSrc }} data-alt-src="{{ . }}" title="psst — click me"{{ end }} alt="{{ site.Title }}" width="140" height="140" />
-        {{ with site.Params.profileName }}<p class="profile-name">{{ . }}</p>{{ end }}
-        {{ with site.Params.profileRole }}<p class="profile-role">{{ . | safeHTML }}</p>{{ end }}
-        {{ with site.Params.profileMeta }}<p class="profile-meta">{{ . }}</p>{{ end }}
-        {{/* Social icons fill the space under the profile card */}}
-        {{ partial "social-icons.html" . }}
-        {{ with site.Params.profileTags }}
-        <div class="profile-tags">
-            {{ range . }}<span class="profile-tag">{{ . }}</span>{{ end }}
-        </div>
-        {{ end }}
-    </div>
-    {{ end }}
-
     <div class="intro">
-        {{ with .Site.Params.homeIntroTitle }}
-        <h1 id="home-greeting">{{ . }}</h1>
+        <div class="greeting-row">
+            <img class="home-heart" src="{{ "favicon.svg" | relURL }}" alt="" width="64" height="64" aria-hidden="true">
+            {{ with .Site.Params.homeIntroTitle }}
+            <h1 id="home-greeting">{{ . }}</h1>
+            {{ end }}
+        </div>
+
+        {{ with .Site.Params.homeTagline }}
+        <p class="home-tagline">{{ . }}</p>
         {{ end }}
 
         {{ with .Site.Params.homeIntroContent }}
@@ -37,6 +25,7 @@
 
         <p class="london-time" id="london-time"></p>
 
+        {{ partial "social-icons.html" . }}
     </div>
 </div>
 {{ else }}
