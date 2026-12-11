@@ -532,3 +532,7 @@ body.dark .theme-toggle .icon-moon { display: none; }
   font-style: italic;
   opacity: 0.85;
 }
+
+/* About page opens like the home page: heart beside the greeting */
+.about-greeting { margin: 0.5rem 0 1rem; }
+.about-greeting h1 { margin: 0; }

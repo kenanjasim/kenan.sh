@@ -1,28 +1,24 @@
 +++
-title = 'About'
+title = 'about'
 summary = 'The human behind the overthinking.'
 hidePagination = true
+# the page opens with its own greeting instead of the title
+hideTitle = true
 # /now, /uses and /travel are unpublished; send any old links here instead
 aliases = ['/now/', '/uses/', '/travel/']
 +++
 
-<div class="about-hero">
+<div class="greeting-row about-greeting">
+<img class="home-heart" src="/favicon.svg" alt="" width="64" height="64" aria-hidden="true">
 
-{{< avatar >}}
-
-# Hi, I'm Kenan <span class="wave">👋</span>
+# hi, I'm kenan <span class="wave">👋</span>
 
 </div>
 
-<blockquote class="about-quote">
-Tenderness and kindness are not signs of weakness and despair, but manifestations of strength and resolution.
-<cite>— Kahlil Gibran</cite>
-</blockquote>
+I write software in London and spend too much time thinking about football. This is the less
+serious corner of the internet; the CV and work stuff lives on [kenanjasim.com](https://kenanjasim.com/).
 
-I'm a software engineer living in London. This is where I write about whatever I'm into at the
-moment. For my work and CV, head to [kenanjasim.com](https://kenanjasim.com/).
-
-## Quick facts
+## the basics
 
 {{< facts >}}
 - 📍 **London**, UK-born
@@ -33,7 +29,7 @@ moment. For my work and CV, head to [kenanjasim.com](https://kenanjasim.com/).
 - 🍲 **Volunteer** at [Sufra](https://www.sufra-nwlondon.org.uk/)'s community kitchen
 {{< /facts >}}
 
-### Things I'm into
+### stuff I'm into
 
 {{< facts class="facts-lately" >}}
 - 🏃 **Running:** working up to my first continuous 5k, [on Strava](https://www.strava.com/athletes/97755215)
@@ -44,13 +40,13 @@ moment. For my work and CV, head to [kenanjasim.com](https://kenanjasim.com/).
 - 📷 **Photography:** photos coming soon
 {{< /facts >}}
 
-## Places I've been
+## places I've been
 
 I love collecting places more than things. Everywhere shaded is somewhere I've set foot.
 
 {{< travelmap >}}
 
-## Say hi
+## say hi
 
 If you want to say hello (or tell me I'm wrong about football), I'm easy to find:
 
