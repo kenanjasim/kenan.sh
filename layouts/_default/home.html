@@ -2,7 +2,7 @@
 
 {{ .Content }}
 
-{{/* Intro: green heart + greeting, a one-line tagline, the intro text, clock and links.
+{{/* Intro: green heart + greeting, the intro text, then pronouns/clock beside the links.
      No photo or profile card on purpose; the blog is meant to feel informal. */}}
 
 {{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
@@ -14,10 +14,6 @@
             <h1 id="home-greeting">{{ . }}</h1>
             {{ end }}
         </div>
-
-        {{ with .Site.Params.homeTagline }}
-        <p class="home-tagline">{{ . }}{{ with site.Params.homeLocation }} · <span class="home-location"><span id="london-time"></span>{{ . }}</span>{{ end }}</p>
-        {{ end }}
 
         {{ with .Site.Params.homeIntroContent }}
         {{ $lines := hugo.Data.overthinking }}
@@ -39,7 +35,12 @@
         </script>
         {{ end }}
 
-        {{ partial "social-icons.html" . }}
+        <div class="intro-meta">
+            {{ with .Site.Params.homeTagline }}
+            <p class="home-tagline">{{ . }}{{ with site.Params.homeLocation }} · <span class="home-location"><span id="london-time"></span>{{ . }}</span>{{ end }}</p>
+            {{ end }}
+            {{ partial "social-icons.html" . }}
+        </div>
     </div>
 </div>
 {{ else }}
