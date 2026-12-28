@@ -36,8 +36,15 @@ serious corner of the internet; the CV and work stuff lives on [kenanjasim.com](
 ### stuff I'm into
 
 {{< facts class="facts-lately" >}}
-- ⌚ **Watches:** thin ones, orange ones and a lot of straps. Favourites are the Oris Divers Sixty-Five, Junghans Max Bill and Sinn 556
-- 🎧 **Music:** pop, rap and Arabic music. Olivia Rodrigo, Charli xcx, Kendrick Lamar, Little Simz, MF DOOM, The Cure, Fairuz, Ziad Rahbani, Kazdoura
+- ⌚ **Watches:** thin ones, orange ones, lots of straps
+  - Oris Divers Sixty-Five
+  - Junghans Max Bill
+  - Sinn 556
+- 🎧 **Music**
+  - **Pop:** Olivia Rodrigo, Charli xcx, Slayyyter
+  - **Rap:** Kendrick, Little Simz, MF DOOM
+  - **Arabic:** Fairuz, Ziad Rahbani, Kazdoura
+  - **Bands:** The Cure, CHVRCHES
 - 📷 **Photography:** mostly film, on a Nikon FG-20 and a Kodak Snapic A1
 - 📺 **Film and TV:** Studio Ghibli, especially *Spirited Away*, plus Doctor Who and British crime dramas
 - 📚 **Reading:** mostly politics and history. *Between Two Rivers*, *Pity the Nation*, *The Will to Change*

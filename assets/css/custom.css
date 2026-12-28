@@ -359,6 +359,18 @@ body.dark .theme-toggle .icon-moon { display: none; }
   color: var(--content-secondary);
 }
 .facts li strong { color: var(--content-primary); }
+/* A nested list inside a card (e.g. music by genre): plain lines, not cards within a card */
+.facts li ul {
+  display: block;
+  margin: 0.25rem 0 0;
+}
+.facts li li {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.facts li li strong { font-weight: normal; }
 .facts li a { color: var(--accent); }
 
 /* "Lately" sits right under the quick facts: tighter heading, three wider cards */
@@ -368,11 +380,11 @@ body.dark .theme-toggle .icon-moon { display: none; }
   font-size: 1rem;
   color: var(--content-secondary);
 }
-.facts-lately ul { grid-template-columns: repeat(2, 1fr); }
+.facts-lately > ul { grid-template-columns: repeat(2, 1fr); }
 /* an odd card out spans the full row instead of sitting alone */
-.facts-lately li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.facts-lately > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 640px) {
-  .facts-lately ul { grid-template-columns: 1fr; }
+  .facts-lately > ul { grid-template-columns: 1fr; }
 }
 
 /* ---- Travel map (About page): map with a list of countries beside it ---- */
