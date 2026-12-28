@@ -167,7 +167,7 @@
     var greeting = document.getElementById('home-greeting');
     if (greeting) {
       var hr = new Date().getHours();
-      var word = hr < 12 ? 'Good morning' : (hr < 18 ? 'Good afternoon' : 'Good evening');
+      var word = hr < 5 ? 'up late?' : (hr < 12 ? 'morning' : (hr < 18 ? 'afternoon' : 'evening'));
       greeting.textContent = word + ' 👋';
     }
 

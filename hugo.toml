@@ -33,18 +33,15 @@ profileImage = 'images/selfie.jpg'
 # Fun alternate shown when you click the avatar (easter egg). Leave empty to disable.
 profileImageAlt = 'images/90s.jpg'
 
-# Little profile card under the homepage picture
-profileName = 'Kenan Jasim'
-profileRole = 'engineer, but make it diabetic'
-# flags are joined with invisible U+2060 word joiners so they stay on one line
-profileMeta = 'he/him · 📍 london · 🇬🇧⁠🇱🇧⁠🇮🇶'
+# One-line tagline under the home greeting (U+2060 word joiners keep the flags together)
+homeTagline = 'engineer, but make it diabetic · he/him · london 🇬🇧⁠🇱🇧⁠🇮🇶'
 
 # Your Nightscout site URL, e.g. 'https://kenan-cgm.up.railway.app'
 # When set, a live blood-sugar reading shows on the About page. Leave empty to hide it.
 nightscoutUrl = 'https://nightscout.kenanjasim.com'
 
 # Intro on main page, content is markdown
-homeIntroTitle = 'Hello! 👋'
+homeIntroTitle = 'hey 👋'
 homeIntroContent = """
 This is where I write down the things I've been overthinking, in the hope that it makes me
 stop.
