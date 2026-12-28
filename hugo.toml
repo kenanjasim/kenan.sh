@@ -1,6 +1,6 @@
 baseURL = 'https://kenan.sh/'
 locale = 'en-gb'
-title = 'Kenan Jasim'
+title = 'kenan’s blog'
 theme = "typo"
 
 [outputs]
