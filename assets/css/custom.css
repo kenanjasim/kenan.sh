@@ -184,7 +184,7 @@ body.dark .theme-toggle .icon-moon { display: none; }
   transform: scale(1.04) rotate(2deg);
 }
 
-/* Homepage intro: heart + greeting, text, then tagline/clock beside the links */
+/* Homepage intro: heart + greeting/London time, text, links */
 .intro-wrap {
   margin-bottom: 1rem;
 }
@@ -226,28 +226,20 @@ body.dark .theme-toggle .icon-moon { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .home-heart:hover { animation: none; }
 }
-/* he/him · time in london, with the social icons on the same row (wraps on narrow screens) */
-.intro-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.3rem;
-  margin-top: 1.1rem;
-}
+/* The greeting and the small line under it stack to the height of the heart */
+.greeting-text #home-greeting::after { display: none; }
 .home-tagline {
-  margin: 0;
+  margin: 0.2rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--content-secondary);
 }
-/* the live time, "london" and the flags wrap as one unit */
-.home-location { white-space: nowrap; }
 #overthinking { font-style: italic; }
 .intro .social-icons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin: 0;
+  margin: 1.1rem 0 0;
   padding: 0;
 }
 .intro .social-icons a:not(:last-of-type) { margin-inline-end: 0; }

@@ -2,7 +2,7 @@
 
 {{ .Content }}
 
-{{/* Intro: green heart + greeting, the intro text, then pronouns/clock beside the links.
+{{/* Intro: green heart beside the greeting and London time, the intro text, then links.
      No photo or profile card on purpose; the blog is meant to feel informal. */}}
 
 {{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
@@ -10,9 +10,14 @@
     <div class="intro">
         <div class="greeting-row">
             {{ partial "heart.html" . }}
-            {{ with .Site.Params.homeIntroTitle }}
-            <h1 id="home-greeting">{{ . }}</h1>
-            {{ end }}
+            <div class="greeting-text">
+                {{ with .Site.Params.homeIntroTitle }}
+                <h1 id="home-greeting">{{ . }}</h1>
+                {{ end }}
+                {{ with .Site.Params.homeLocation }}
+                <p class="home-tagline"><span id="london-time"></span>{{ . }}{{ with site.Params.homeTagline }} · {{ . }}{{ end }}</p>
+                {{ end }}
+            </div>
         </div>
 
         {{ with .Site.Params.homeIntroContent }}
@@ -35,12 +40,7 @@
         </script>
         {{ end }}
 
-        <div class="intro-meta">
-            {{ with .Site.Params.homeTagline }}
-            <p class="home-tagline">{{ . }}{{ with site.Params.homeLocation }} · <span class="home-location"><span id="london-time"></span>{{ . }}</span>{{ end }}</p>
-            {{ end }}
-            {{ partial "social-icons.html" . }}
-        </div>
+        {{ partial "social-icons.html" . }}
     </div>
 </div>
 {{ else }}
