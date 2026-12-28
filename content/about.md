@@ -33,28 +33,54 @@ serious corner of the internet; the CV and work stuff lives on [kenanjasim.com](
 - 🍲 **Volunteer** at [Sufra](https://www.sufra-nwlondon.org.uk/)'s community kitchen
 {{< /facts >}}
 
-### stuff I'm into
+## stuff I'm into
+
+### watching, reading, listening
 
 {{< facts class="facts-lately" >}}
-- ⌚ **Watches:** thin ones, orange ones, lots of straps
-  - Oris Divers Sixty-Five
-  - Junghans Max Bill
-  - Sinn 556
 - 🎧 **Music**
   - **Pop:** Olivia Rodrigo, Charli xcx, Slayyyter
   - **Rap:** Kendrick, Little Simz, MF DOOM
   - **Arabic:** Fairuz, Ziad Rahbani, Kazdoura
   - **Bands:** The Cure, CHVRCHES
-- 📷 **Photography:** mostly film, on a Nikon FG-20 and a Kodak Snapic A1
-- 📺 **Film and TV:** Studio Ghibli, especially *Spirited Away*, plus Doctor Who and British crime dramas
-- 📚 **Reading:** mostly politics and history. *Between Two Rivers*, *Pity the Nation*, *The Will to Change*
-- 📓 **Notebooks:** paper for the day to day, Obsidian for anything I want to find again
+- 📺 **Film and TV**
+  - Studio Ghibli, especially *Spirited Away*
+  - Doctor Who
+  - British crime dramas
+- 📚 **Reading:** mostly politics and history
+  - *Between Two Rivers*
+  - *Pity the Nation*
+  - *The Will to Change*
 - ⚽ **Football:** Manchester United fan, for my sins. Still convinced it was better before the 2010s
+{{< /facts >}}
+
+### making
+
+{{< facts class="facts-lately" >}}
+- 📷 **Photography:** mostly film, on a Nikon FG-20 and a Kodak Snapic A1
+- 🛠️ **Building things:** a homelab, and routing algorithms written from scratch in C++
+- 🍳 **Cooking:** whatever's in the fridge, usually a stir-fry or a tagine
+- 📓 **Notebooks:** paper for the day to day, Obsidian for anything I want to find again
+{{< /facts >}}
+
+### wearing
+
+{{< facts class="facts-lately" >}}
+- ⌚ **Watches:** thin ones and orange ones
+  - Oris Divers Sixty-Five
+  - Junghans Max Bill
+  - Sinn 556
+- 🥾 **Clothes:** workwear and boots that last
+  - Red Wing
+  - Solovair
+  - Blundstone
+{{< /facts >}}
+
+### playing and running
+
+{{< facts class="facts-lately" >}}
 - 🎱 **Games:** snooker, Wordle, Connections, the Rubik's cube and Flight Simulator
 - 🏃 **Running:** working up to my first continuous 5k, [on Strava](https://www.strava.com/athletes/97755215). I lift too
-- 🍳 **Cooking:** whatever's in the fridge, usually a stir-fry or a tagine
-- 🥾 **Clothes:** workwear, Bauhaus and boots that last. Red Wing, Solovair, Blundstone
-- 🛠️ **Building things:** a homelab, and routing algorithms written from scratch in C++
 {{< /facts >}}
 
 ## places I've been

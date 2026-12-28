@@ -373,7 +373,7 @@ body.dark .theme-toggle .icon-moon { display: none; }
 .facts li li strong { font-weight: normal; }
 .facts li a { color: var(--accent); }
 
-/* "Lately" sits right under the quick facts: tighter heading, three wider cards */
+/* "stuff I'm into" on About: small group headings, each over two wide columns of cards */
 .single-content h2 + .facts ul { margin-bottom: 1.2rem; }
 .single-content h3:has(+ .facts-lately) {
   margin: 0 0 0.2rem;
