@@ -228,7 +228,7 @@ body.dark .theme-toggle .icon-moon { display: none; }
 }
 /* The greeting and the small line under it stack to the height of the heart */
 .greeting-text #home-greeting::after { display: none; }
-.home-tagline {
+.greeting-text .greeting-note {
   margin: 0.2rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
@@ -569,3 +569,7 @@ body .jvm-tooltip {  /* body prefix: beats jsvectormap.css, which loads after th
 /* About page opens like the home page: heart beside the greeting */
 .about-greeting { margin: 0.5rem 0 1rem; }
 .about-greeting h1 { margin: 0; }
+@media (max-width: 480px) {
+  /* keep the wave on the same line as the name */
+  .about-greeting h1 { font-size: 7.6vw; }
+}

@@ -36,9 +36,8 @@ profileImage = 'images/selfie.jpg'
 # Fun alternate shown when you click the avatar (easter egg). Leave empty to disable.
 profileImageAlt = 'images/90s.jpg'
 
-# Small line under the home greeting: live London time, homeLocation, then homeTagline
+# Small line under the home greeting, after the live London time
 homeLocation = 'london'
-homeTagline = 'he/him'
 
 # Your Nightscout site URL, e.g. 'https://kenan-cgm.up.railway.app'
 # When set, a live blood-sugar reading shows on the About page. Leave empty to hide it.

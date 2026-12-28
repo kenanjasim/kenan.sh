@@ -15,7 +15,7 @@
                 <h1 id="home-greeting">{{ . }}</h1>
                 {{ end }}
                 {{ with .Site.Params.homeLocation }}
-                <p class="home-tagline"><span id="london-time"></span>{{ . }}{{ with site.Params.homeTagline }} · {{ . }}{{ end }}</p>
+                <p class="greeting-note"><span id="london-time"></span>{{ . }}</p>
                 {{ end }}
             </div>
         </div>

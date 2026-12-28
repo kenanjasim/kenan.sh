@@ -11,8 +11,12 @@ aliases = ['/now/', '/uses/', '/travel/']
 <div class="greeting-row about-greeting">
 {{< heart >}}
 
+<div class="greeting-text">
+
 # hi, I'm kenan <span class="wave">👋</span>
 
+<p class="greeting-note">he/him</p>
+</div>
 </div>
 
 I write software in London and spend too much time thinking about football. This is the less
