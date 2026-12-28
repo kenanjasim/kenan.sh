@@ -33,7 +33,6 @@
 
     {{ if or site.Params.headerArabic site.Params.headerPhonetic }}
     <p class="header-subtitle">
-        {{ if site.Params.headerPrompt }}<span>{{ site.Title }}</span>{{ end }}
         {{ with site.Params.headerArabic }}<span class="header-arabic" dir="rtl" lang="ar">{{ . }}</span>{{ end }}
         {{ with site.Params.headerPhonetic }}<span class="header-phonetic">{{ . }}</span>{{ end }}
     </p>
