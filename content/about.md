@@ -52,7 +52,7 @@ serious corner of the internet; the CV and work stuff lives on [kenanjasim.com](
 
 ## places I've been
 
-I love collecting places more than things. Everywhere shaded is somewhere I've set foot. New Zealand,
+I love collecting places too. Everywhere shaded is somewhere I've set foot. New Zealand,
 Morocco, Croatia, Bosnia and Oman are on the list.
 
 {{< travelmap >}}
