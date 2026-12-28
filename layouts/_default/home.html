@@ -16,19 +16,18 @@
         </div>
 
         {{ with .Site.Params.homeTagline }}
-        <p class="home-tagline">{{ . }}</p>
+        <p class="home-tagline">{{ . }}{{ with site.Params.homeLocation }} · <span class="home-location"><span id="london-time"></span>{{ . }}</span>{{ end }}</p>
         {{ end }}
 
         {{ with .Site.Params.homeIntroContent }}
-        {{ $.RenderString (dict "display" "block") . }}
-        {{ end }}
-
-        {{ with hugo.Data.overthinking }}
-        <p class="overthinking">💭 currently overthinking: <span id="overthinking" data-lines="{{ . | jsonify }}">{{ index . 0 }}</span></p>
+        {{ $lines := hugo.Data.overthinking }}
+        {{ $span := printf `<span id="overthinking" data-lines="%s">%s</span>` ($lines | jsonify | htmlEscape) (index $lines 0 | htmlEscape) }}
+        {{ replace ($.RenderString (dict "display" "block") .) "%overthinking%" $span | safeHTML }}
         <script>
         // Inline so the line is swapped before it's painted; avoids repeating the last one shown
         (function () {
           var el = document.getElementById('overthinking');
+          if (!el) return;
           var lines = JSON.parse(el.dataset.lines);
           var last = null;
           try { last = localStorage.getItem('overthinking'); } catch (e) {}
@@ -39,8 +38,6 @@
         })();
         </script>
         {{ end }}
-
-        <p class="london-time" id="london-time"></p>
 
         {{ partial "social-icons.html" . }}
     </div>

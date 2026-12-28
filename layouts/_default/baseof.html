@@ -194,7 +194,7 @@
       var tick = function () {
         try {
           var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' }).format(new Date());
-          londonEl.textContent = "🇬🇧 it's " + t + " for me in London right now";
+          londonEl.textContent = t + ' in ';
         } catch (e) {}
       };
       tick();

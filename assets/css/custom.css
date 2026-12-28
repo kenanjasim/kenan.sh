@@ -232,12 +232,9 @@ body.dark .theme-toggle .icon-moon { display: none; }
   font-size: 0.85rem;
   color: var(--content-secondary);
 }
-.overthinking {
-  margin-bottom: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--content-secondary);
-}
+/* the live time, "london" and the flags wrap as one unit */
+.home-location { white-space: nowrap; }
+#overthinking { font-style: italic; }
 .intro .social-icons {
   display: flex;
   flex-wrap: wrap;
@@ -501,15 +498,6 @@ body .jvm-tooltip {  /* body prefix: beats jsvectormap.css, which loads after th
 }
 
 /* ---- Homepage London clock ---- */
-.london-time {
-  margin-top: 0.7rem !important;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--content-secondary);
-}
-.london-time:empty {
-  display: none;
-}
 
 /* ---- Live blood-sugar widget ---- */
 .bg-widget {

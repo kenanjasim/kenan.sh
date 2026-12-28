@@ -36,21 +36,23 @@ profileImage = 'images/selfie.jpg'
 # Fun alternate shown when you click the avatar (easter egg). Leave empty to disable.
 profileImageAlt = 'images/90s.jpg'
 
-# One-line tagline under the home greeting (U+2060 word joiners keep the flags together)
-homeTagline = 'engineer, but make it diabetic · he/him · london 🇬🇧⁠🇱🇧⁠🇮🇶'
+# One-line tagline under the home greeting. The live London time is shown before homeLocation
+# (U+2060 word joiners keep the flags together).
+homeTagline = 'engineer, but make it diabetic · he/him'
+homeLocation = 'london 🇬🇧⁠🇱🇧⁠🇮🇶'
 
 # Your Nightscout site URL, e.g. 'https://kenan-cgm.up.railway.app'
 # When set, a live blood-sugar reading shows on the About page. Leave empty to hide it.
 nightscoutUrl = 'https://nightscout.kenanjasim.com'
 
-# Intro on main page, content is markdown
+# Intro on main page, content is markdown. %overthinking% is replaced by a random line from
+# data/overthinking.yaml.
 homeIntroTitle = 'hey 👋'
 homeIntroContent = """
 This is where I write down the things I've been overthinking, in the hope that it makes me
-stop.
+stop. Today it's %overthinking%.
 
-More about me [over here](/about). If you're after the grown-up version, [my work lives
-on kenanjasim.com](https://kenanjasim.com/). Otherwise, scroll down and have a poke around.
+There's more [about me](/about), and the grown-up version is at [kenanjasim.com](https://kenanjasim.com/).
 """
 
 # Collection to display on home
