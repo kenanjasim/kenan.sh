@@ -51,7 +51,7 @@ on kenanjasim.com](https://kenanjasim.com/). Otherwise, scroll down and have a p
 """
 
 # Collection to display on home
-homeCollectionTitle = 'Posts'
+homeCollectionTitle = "things I’ve overthought"
 homeCollection = 'posts'
 
 # Lists parameters

@@ -9,7 +9,7 @@ aliases = ['/now/', '/uses/', '/travel/']
 +++
 
 <div class="greeting-row about-greeting">
-<img class="home-heart" src="/favicon.svg" alt="" width="64" height="64" aria-hidden="true">
+{{< heart >}}
 
 # hi, I'm kenan <span class="wave">👋</span>
 

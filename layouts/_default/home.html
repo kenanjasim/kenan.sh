@@ -9,7 +9,7 @@
 <div class="intro-wrap">
     <div class="intro">
         <div class="greeting-row">
-            <img class="home-heart" src="{{ "favicon.svg" | relURL }}" alt="" width="64" height="64" aria-hidden="true">
+            {{ partial "heart.html" . }}
             {{ with .Site.Params.homeIntroTitle }}
             <h1 id="home-greeting">{{ . }}</h1>
             {{ end }}
@@ -21,6 +21,23 @@
 
         {{ with .Site.Params.homeIntroContent }}
         {{ $.RenderString (dict "display" "block") . }}
+        {{ end }}
+
+        {{ with hugo.Data.overthinking }}
+        <p class="overthinking">💭 currently overthinking: <span id="overthinking" data-lines="{{ . | jsonify }}">{{ index . 0 }}</span></p>
+        <script>
+        // Inline so the line is swapped before it's painted; avoids repeating the last one shown
+        (function () {
+          var el = document.getElementById('overthinking');
+          var lines = JSON.parse(el.dataset.lines);
+          var last = null;
+          try { last = localStorage.getItem('overthinking'); } catch (e) {}
+          var fresh = lines.filter(function (l) { return l !== last; });
+          if (!fresh.length) return;
+          el.textContent = fresh[Math.floor(Math.random() * fresh.length)];
+          try { localStorage.setItem('overthinking', el.textContent); } catch (e) {}
+        })();
+        </script>
         {{ end }}
 
         <p class="london-time" id="london-time"></p>
