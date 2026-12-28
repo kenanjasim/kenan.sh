@@ -86,8 +86,8 @@
     var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
     var pos = 0;
 
-    function heartShower() {
-      for (var i = 0; i < 45; i++) {
+    function heartShower(count) {
+      for (var i = 0; i < count; i++) {
         var heart = document.createElement('span');
         heart.className = 'konami-heart';
         heart.textContent = '💚';
@@ -104,10 +104,27 @@
       var key = (e.key || '').toLowerCase();
       if (key === seq[pos].toLowerCase()) {
         pos++;
-        if (pos === seq.length) { pos = 0; heartShower(); }
+        if (pos === seq.length) { pos = 0; heartShower(45); }
       } else {
         pos = (key === seq[0].toLowerCase()) ? 1 : 0;
       }
+    });
+
+    // Clicking the green heart rains a few; every fifth click it shows the 90s photo instead
+    document.querySelectorAll('button.home-heart').forEach(function (btn) {
+      var img = btn.querySelector('img');
+      var heartSrc = img.getAttribute('src');
+      var altSrc = btn.getAttribute('data-alt-src');
+      var clicks = 0;
+      btn.addEventListener('click', function () {
+        clicks++;
+        if (clicks === 1 && altSrc) { new Image().src = altSrc; } // preload the reveal
+        var reveal = !!altSrc && clicks % 5 === 0;
+        img.src = reveal ? altSrc : heartSrc;
+        img.alt = reveal ? 'Kenan in 90s fancy dress' : '';
+        btn.classList.toggle('revealed', reveal);
+        heartShower(18);
+      });
     });
 
     console.log('%c💚 psst… try the Konami code', 'color:#157A60; font-size:14px; font-weight:bold;');
@@ -177,7 +194,7 @@
       var tick = function () {
         try {
           var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit' }).format(new Date());
-          londonEl.textContent = "🇬🇧 it's " + t + " for me in London right now";
+          londonEl.textContent = t + ' in ';
         } catch (e) {}
       };
       tick();

@@ -109,6 +109,25 @@ body.dark .theme-toggle .icon-moon { display: none; }
 /* Site name in the header */
 .header-title a { color: var(--accent); }
 .header-title a:hover { color: var(--accent-hover); }
+.header-title:has(.header-cursor) {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.header-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .header-cursor { animation: none; }
+}
 
 /* Nav menu: active page + hover in accent */
 .header .flex p.bold a { color: var(--accent); }
@@ -165,7 +184,7 @@ body.dark .theme-toggle .icon-moon { display: none; }
   transform: scale(1.04) rotate(2deg);
 }
 
-/* Homepage intro: heart + greeting, tagline, text, clock, links */
+/* Homepage intro: heart + greeting/London time, text, links */
 .intro-wrap {
   margin-bottom: 1rem;
 }
@@ -181,9 +200,21 @@ body.dark .theme-toggle .icon-moon { display: none; }
   width: 64px;
   height: 64px;
   flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
   transform: rotate(-8deg);
   transition: transform 0.2s ease;
 }
+.home-heart img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+.home-heart.revealed img { border-radius: 50%; object-fit: cover; }
+.home-heart:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
 .home-heart:hover {
   animation: heart-beat 0.6s ease;
 }
@@ -195,17 +226,20 @@ body.dark .theme-toggle .icon-moon { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .home-heart:hover { animation: none; }
 }
-.home-tagline {
-  margin: 0.9rem 0 1.1rem;
+/* The greeting and the small line under it stack to the height of the heart */
+.greeting-text #home-greeting::after { display: none; }
+.greeting-text .greeting-note {
+  margin: 0.2rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--content-secondary);
 }
+#overthinking { font-style: italic; }
 .intro .social-icons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
   padding: 0;
 }
 .intro .social-icons a:not(:last-of-type) { margin-inline-end: 0; }
@@ -325,20 +359,32 @@ body.dark .theme-toggle .icon-moon { display: none; }
   color: var(--content-secondary);
 }
 .facts li strong { color: var(--content-primary); }
+/* A nested list inside a card (e.g. music by genre): plain lines, not cards within a card */
+.facts li ul {
+  display: block;
+  margin: 0.25rem 0 0;
+}
+.facts li li {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.facts li li strong { font-weight: normal; }
 .facts li a { color: var(--accent); }
 
-/* "Lately" sits right under the quick facts: tighter heading, three wider cards */
+/* "stuff I'm into" on About: small group headings, each over two wide columns of cards */
 .single-content h2 + .facts ul { margin-bottom: 1.2rem; }
 .single-content h3:has(+ .facts-lately) {
   margin: 0 0 0.2rem;
   font-size: 1rem;
   color: var(--content-secondary);
 }
-.facts-lately ul { grid-template-columns: repeat(2, 1fr); }
+.facts-lately > ul { grid-template-columns: repeat(2, 1fr); }
 /* an odd card out spans the full row instead of sitting alone */
-.facts-lately li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.facts-lately > ul > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 640px) {
-  .facts-lately ul { grid-template-columns: 1fr; }
+  .facts-lately > ul { grid-template-columns: 1fr; }
 }
 
 /* ---- Travel map (About page): map with a list of countries beside it ---- */
@@ -464,15 +510,6 @@ body .jvm-tooltip {  /* body prefix: beats jsvectormap.css, which loads after th
 }
 
 /* ---- Homepage London clock ---- */
-.london-time {
-  margin-top: 0.7rem !important;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--content-secondary);
-}
-.london-time:empty {
-  display: none;
-}
 
 /* ---- Live blood-sugar widget ---- */
 .bg-widget {
@@ -544,3 +581,7 @@ body .jvm-tooltip {  /* body prefix: beats jsvectormap.css, which loads after th
 /* About page opens like the home page: heart beside the greeting */
 .about-greeting { margin: 0.5rem 0 1rem; }
 .about-greeting h1 { margin: 0; }
+@media (max-width: 480px) {
+  /* keep the wave on the same line as the name */
+  .about-greeting h1 { font-size: 7.6vw; }
+}

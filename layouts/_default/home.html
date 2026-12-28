@@ -2,28 +2,43 @@
 
 {{ .Content }}
 
-{{/* Intro: green heart + greeting, a one-line tagline, the intro text, clock and links.
+{{/* Intro: green heart beside the greeting and London time, the intro text, then links.
      No photo or profile card on purpose; the blog is meant to feel informal. */}}
 
 {{ if or .Site.Params.homeIntroTitle .Site.Params.homeIntroContent }}
 <div class="intro-wrap">
     <div class="intro">
         <div class="greeting-row">
-            <img class="home-heart" src="{{ "favicon.svg" | relURL }}" alt="" width="64" height="64" aria-hidden="true">
-            {{ with .Site.Params.homeIntroTitle }}
-            <h1 id="home-greeting">{{ . }}</h1>
-            {{ end }}
+            {{ partial "heart.html" . }}
+            <div class="greeting-text">
+                {{ with .Site.Params.homeIntroTitle }}
+                <h1 id="home-greeting">{{ . }}</h1>
+                {{ end }}
+                {{ with .Site.Params.homeLocation }}
+                <p class="greeting-note"><span id="london-time"></span>{{ . }}</p>
+                {{ end }}
+            </div>
         </div>
 
-        {{ with .Site.Params.homeTagline }}
-        <p class="home-tagline">{{ . }}</p>
-        {{ end }}
-
         {{ with .Site.Params.homeIntroContent }}
-        {{ $.RenderString (dict "display" "block") . }}
+        {{ $lines := hugo.Data.overthinking }}
+        {{ $span := printf `<span id="overthinking" data-lines="%s">%s</span>` ($lines | jsonify | htmlEscape) (index $lines 0 | htmlEscape) }}
+        {{ replace ($.RenderString (dict "display" "block") .) "%overthinking%" $span | safeHTML }}
+        <script>
+        // Inline so the line is swapped before it's painted; avoids repeating the last one shown
+        (function () {
+          var el = document.getElementById('overthinking');
+          if (!el) return;
+          var lines = JSON.parse(el.dataset.lines);
+          var last = null;
+          try { last = localStorage.getItem('overthinking'); } catch (e) {}
+          var fresh = lines.filter(function (l) { return l !== last; });
+          if (!fresh.length) return;
+          el.textContent = fresh[Math.floor(Math.random() * fresh.length)];
+          try { localStorage.setItem('overthinking', el.textContent); } catch (e) {}
+        })();
+        </script>
         {{ end }}
-
-        <p class="london-time" id="london-time"></p>
 
         {{ partial "social-icons.html" . }}
     </div>

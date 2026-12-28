@@ -1,0 +1,5 @@
+{{/* The green heart next to the greeting (home and About). Click for falling hearts; the fifth
+     click reveals profileImageAlt. Behaviour lives with the Konami script in baseof.html. */}}
+{{- $alt := "" -}}
+{{- with site.Params.profileImageAlt }}{{ with resources.Get . }}{{ $alt = (.Fill "200x200 Smart").RelPermalink }}{{ end }}{{ end -}}
+<button class="home-heart" type="button" aria-label="Rain hearts"{{ with $alt }} data-alt-src="{{ . }}"{{ end }}><img src="{{ "favicon.svg" | relURL }}" alt="" width="64" height="64"></button>

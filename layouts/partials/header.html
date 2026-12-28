@@ -6,7 +6,7 @@
 
     <div class="header-top">
         <h1 class="header-title">
-            <a href="{{ site.BaseURL }}">{{ site.Title }}</a>
+            <a href="{{ site.BaseURL }}">{{ with site.Params.headerPrompt }}{{ . }}<span class="header-cursor" aria-hidden="true"></span>{{ else }}{{ site.Title }}{{ end }}</a>
         </h1>
 
         <nav class="flex">
