@@ -24,6 +24,9 @@ theme = 'auto'
 colorPalette = 'kenan'
 hideHeader = false
 
+# Shown as the site heading, shell-prompt style, with a blinking cursor. Remove to go back to the title.
+headerPrompt = '~/kenan.sh'
+
 # Header subtitle (shown under the site title)
 headerArabic = 'كنان جاسم'
 headerPhonetic = '/kiːˈnæn ˈd͡ʒaːsim/'

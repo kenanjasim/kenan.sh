@@ -109,6 +109,25 @@ body.dark .theme-toggle .icon-moon { display: none; }
 /* Site name in the header */
 .header-title a { color: var(--accent); }
 .header-title a:hover { color: var(--accent-hover); }
+.header-title:has(.header-cursor) {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.header-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .header-cursor { animation: none; }
+}
 
 /* Nav menu: active page + hover in accent */
 .header .flex p.bold a { color: var(--accent); }
